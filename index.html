@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>OMDb Movie Search | Find any film</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="Logo.png">
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>🎬 CINEMATIC ORACLE</h1>
+        <div class="tagline">powered by OMDb API • search any movie, series or episode</div>
+    </div>
+
+    <div class="search-card">
+        <form id="searchForm" class="search-form">
+            <div class="input-group">
+                <label>🔍 Movie title *</label>
+                <input type="text" id="searchInput" placeholder="e.g., Inception, Guardians, Dune" required>
+            </div>
+            <div class="input-group">
+                <label>📅 Year (optional)</label>
+                <input type="text" id="yearInput" placeholder="YYYY" maxlength="4" pattern="\d*">
+            </div>
+            <div class="input-group">
+                <label>🎞️ Type</label>
+                <select id="typeSelect">
+                    <option value="">All</option>
+                    <option value="movie">Movie</option>
+                    <option value="series">Series</option>
+                    <option value="episode">Episode</option>
+                </select>
+            </div>
+            <button type="submit" id="searchBtn">✨ Search Movies</button>
+        </form>
+    </div>
+
+    <div id="resultsArea">
+        <div class="results-header" id="resultsHeader" style="display: none;">
+            <h3>🎥 Search results</h3>
+            <span class="results-count" id="resultCount"></span>
+        </div>
+        <div id="movieGridContainer" class="movie-grid"></div>
+        <div id="loadingSpinner" style="display: none;" class="loading">⏳ Loading cinematic treasures...</div>
+        <div id="errorBox"></div>
+    </div>
+    <footer>Adeesha with OMDb API • data provided for educational demo • use your own API key for production</footer>
+</div>
+
+<!-- Modal detail -->
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" id="closeModalBtn">&times;</button>
+        <div id="modalDynamicContent">
+            <!-- dynamic content -->
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
